@@ -14,7 +14,6 @@
     <link rel="stylesheet" href="{{ asset('css/rotikita-v2-pages.css') }}">
     <link rel="stylesheet" href="{{ asset('css/rotikita-reconstruction.css') }}?v={{ filemtime(public_path('css/rotikita-reconstruction.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/page-transitions.css') }}?v={{ filemtime(public_path('css/page-transitions.css')) }}">
-    <script>try{const k='rotikita:page-navigation',t=Number(sessionStorage.getItem(k));if(t>0&&Date.now()-t<15000&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){document.documentElement.classList.add('rks-navigation-pending');setTimeout(()=>{document.documentElement.classList.remove('rks-navigation-pending');sessionStorage.removeItem(k)},15000)}else sessionStorage.removeItem(k)}catch{}</script>
 </head>
 <body>
 @include('partials.page-loader')
@@ -27,6 +26,7 @@
         ['label' => 'Artikel', 'icon' => 'A', 'route' => 'admin.articles.index', 'active' => 'admin.articles.*'],
         ['label' => 'Dashboard', 'icon' => '▦', 'route' => 'admin.dashboard', 'active' => 'admin.dashboard'],
         ['label' => 'Pelanggan', 'icon' => '♙', 'route' => 'admin.customers', 'active' => 'admin.customers'],
+        ['label' => 'Prospek', 'icon' => 'P', 'route' => 'admin.prospects.index', 'active' => 'admin.prospects.*'],
         ['label' => 'Produk', 'icon' => '▤', 'route' => 'admin.products', 'active' => 'admin.products'],
         ['label' => 'Combo', 'icon' => 'C', 'route' => 'admin.combos.index', 'active' => 'admin.combos.*'],
         ['label' => 'Pemesanan', 'icon' => '▣', 'route' => 'admin.orders', 'active' => 'admin.orders'],
@@ -46,14 +46,18 @@
     $adminNavigation[] = ['label' => 'Tiket bantuan', 'icon' => 'T', 'route' => 'admin.tickets.index', 'active' => 'admin.tickets.*'];
     $adminNavigationGroups = [
         ['label' => 'Ringkasan', 'icon' => '▦', 'items' => [['label' => 'Dashboard', 'icon' => '⌂', 'route' => 'admin.dashboard', 'active' => 'admin.dashboard']]],
-        ['label' => 'Operasional', 'icon' => '◷', 'items' => [['label' => 'Pesanan', 'icon' => '▤', 'route' => 'admin.orders', 'active' => 'admin.orders']]],
+        ['label' => 'Operasional', 'icon' => '◷', 'items' => [
+            ['label' => 'Pemesanan', 'icon' => '▤', 'route' => 'admin.orders', 'active' => 'admin.orders'],
+            ['label' => 'Inbox', 'icon' => '✉', 'route' => 'admin.inbox', 'active' => 'admin.inbox'],
+            ['label' => 'Pembayaran', 'icon' => 'P', 'route' => 'admin.payment-settings.edit', 'active' => 'admin.payment-settings.*'],
+        ]],
         ['label' => 'Katalog Produk', 'icon' => '◈', 'items' => [
             ['label' => 'Produk', 'icon' => '◤', 'route' => 'admin.products', 'active' => 'admin.products'],
-            ['label' => 'Paket Combo', 'icon' => '▧', 'route' => 'admin.combos.index', 'active' => 'admin.combos.*'],
+            ['label' => 'Combo', 'icon' => '▧', 'route' => 'admin.combos.index', 'active' => 'admin.combos.*'],
         ]],
         ['label' => 'Customer Relationship & Layanan', 'icon' => '♧', 'items' => [
             ['label' => 'Pelanggan', 'icon' => '♙', 'route' => 'admin.customers', 'active' => 'admin.customers'],
-            ['label' => 'Inbox', 'icon' => '✉', 'route' => 'admin.inbox', 'active' => 'admin.inbox'],
+        ['label' => 'Prospek', 'icon' => 'P', 'route' => 'admin.prospects.index', 'active' => 'admin.prospects.*'],
             ['label' => 'Feedback', 'icon' => '♡', 'route' => 'admin.feedback', 'active' => 'admin.feedback'],
             ['label' => 'Tiket Bantuan', 'icon' => '?', 'route' => 'admin.tickets.index', 'active' => 'admin.tickets.*'],
         ]],
@@ -62,7 +66,6 @@
             ['label' => 'Artikel', 'icon' => 'A', 'route' => 'admin.articles.index', 'active' => 'admin.articles.*'],
         ]],
         ['label' => 'Analisis Bisnis', 'icon' => '↗', 'items' => [['label' => 'Laporan Pendapatan', 'icon' => 'Rp', 'route' => 'admin.reports.revenue', 'active' => 'admin.reports.revenue*']]],
-        ['label' => 'Pengaturan', 'icon' => '⚙', 'items' => [['label' => 'Pengaturan Pembayaran', 'icon' => 'P', 'route' => 'admin.payment-settings.edit', 'active' => 'admin.payment-settings.*']]],
     ];
     $customerNavigation[] = ['label' => 'Pusat bantuan', 'icon' => 'T', 'route' => 'customer.tickets.index', 'active' => 'customer.tickets.*'];
     $navigation = $isAdmin ? $adminNavigation : $customerNavigation;
@@ -70,7 +73,7 @@
 <div class="rk-app {{ $isAdmin ? 'rk-app-admin' : '' }}">
     <aside class="rk-sidebar" id="rk-sidebar">
         <a class="rk-brand" href="{{ route('home') }}">
-            <span class="rk-brand-mark">R</span>
+            <img class="rk-brand-mark" src="{{ asset('favicon.svg') }}?v={{ filemtime(public_path('favicon.svg')) }}" alt="">
             <span>RotiKita<span class="rk-brand-dot">.</span></span>
         </a>
 
@@ -104,6 +107,7 @@
                     @csrf
                     <button type="submit"><span aria-hidden="true">↪</span><span>Keluar dari akun</span></button>
                 </form>
+                <small class="rk-admin-sidebar-brand-note">RotiKita E-CRM · Versi pengembangan {{ date('Y') }}</small>
             </div>
         @else
             <nav class="rk-nav" aria-label="Navigasi utama">
@@ -139,12 +143,10 @@
                     <div class="rk-user-name">{{ $currentUser?->name }}</div>
                     <div class="rk-user-role">{{ $isAdmin ? 'Administrator' : 'Customer' }}</div>
                 </div>
-                @unless ($isAdmin)
                     <form class="rk-logout-form" method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button class="rk-btn rk-btn-quiet rk-btn-small" type="submit">Keluar <span aria-hidden="true">↗</span></button>
                     </form>
-                @endunless
             </div>
         </header>
 
@@ -157,7 +159,9 @@
             @endif
             @yield('content')
             <footer class="rk-footer">© {{ date('Y') }} RotiKita · Sistem Informasi Customer Relationship Management</footer>
-            @include('components.group-identity')
+            @unless (request()->routeIs('admin.dashboard'))
+                @include('components.group-identity')
+            @endunless
         </main>
     </div>
 </div>

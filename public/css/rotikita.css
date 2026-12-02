@@ -308,6 +308,89 @@ img, svg { max-width: 100%; }
     .rk-auth-login-page .rk-auth-copy h1 { font-size:17px; }
 }
 
+/* Registration page art direction */
+.rk-auth-register-page { justify-content:flex-start; gap:20px; padding:clamp(14px,2.5vh,24px) 24px 0; background:radial-gradient(ellipse at 18% 8%,rgba(228,182,108,.19),transparent 34%),#f0e5d2; }
+.rk-auth-register-page .rk-auth-shell { grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr); align-items:stretch; width:min(1220px,100%); min-height:calc(100svh - 120px); background:#fbf7ef; border:1px solid rgba(73,49,38,.12); border-radius:8px 28px 8px 28px; box-shadow:0 28px 80px rgba(73,49,38,.13); }
+.rk-auth-register-page .rk-auth-brand { display:flex; justify-content:flex-start; gap:0; padding:clamp(30px,4vw,56px); background:#e9d7bc; }
+.rk-auth-register-page .rk-auth-brand::before { position:absolute; z-index:0; inset:0; background:linear-gradient(180deg,rgba(240,229,210,.12) 25%,rgba(73,49,38,.12)); content:""; pointer-events:none; }
+.rk-auth-register-page .rk-auth-brand::after { right:-150px; bottom:-190px; border-color:rgba(73,49,38,.2); }
+.rk-auth-register-page .rk-auth-brand > * { z-index:1; }
+.rk-auth-register-page .rk-brand { gap:12px; color:#493126; font-family:Georgia,"Times New Roman",serif; font-size:25px; font-weight:600; letter-spacing:-.04em; }
+.rk-auth-register-page .rk-auth-brand-mark { display:block; width:42px; height:42px; flex:0 0 42px; border-radius:13px; box-shadow:0 7px 18px rgba(73,49,38,.16); }
+.rk-auth-register-page .rk-auth-copy { display:flex; max-width:100%; flex:1; flex-direction:column; margin:clamp(24px,4vh,42px) 0 16px; }
+.rk-auth-register-page .rk-auth-copy .rk-eyebrow { color:#873a20; }
+.rk-auth-register-page .rk-auth-copy h1 { max-width:480px; margin:12px 0 13px; color:#493126; font-family:Georgia,"Times New Roman",serif; font-size:clamp(38px,3.8vw,54px); font-weight:500; line-height:1.03; letter-spacing:-.045em; }
+.rk-auth-register-page .rk-auth-copy p { max-width:390px; color:#624838; font-size:14px; line-height:1.75; }
+.rk-auth-register-page .rk-auth-product-photo { display:block; width:100%; min-height:190px; max-height:290px; flex:1 1 240px; margin-top:20px; object-fit:cover; object-position:center 54%; border:1px solid rgba(73,49,38,.13); border-radius:4px 20px 4px 20px; box-shadow:0 18px 42px rgba(73,49,38,.12); }
+.rk-auth-register-page .rk-auth-foot { margin-top:auto; color:#624838; }
+.rk-auth-register-page .rk-auth-form { justify-content:flex-start; padding:clamp(30px,4vw,60px); background:linear-gradient(145deg,#fffdf8,#f8f1e6); }
+.rk-auth-register-page .rk-auth-mobile-brand { display:none; }
+.rk-auth-register-page .rk-auth-back-link { align-self:flex-start; margin-bottom:23px; color:#756052; }
+.rk-auth-register-page .rk-eyebrow-space { margin-bottom:9px; }
+.rk-auth-register-page .rk-auth-form h2 { color:#493126; font-family:Georgia,"Times New Roman",serif; font-size:clamp(30px,3vw,39px); font-weight:500; line-height:1.12; letter-spacing:-.035em; }
+.rk-auth-register-page .rk-auth-subtitle { max-width:500px; margin-bottom:24px; color:#756052; font-size:13px; }
+.rk-auth-register-page .rk-register-form { width:100%; max-width:560px; }
+.rk-auth-register-page .rk-register-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px; }
+.rk-auth-register-page .rk-field { min-width:0; margin-bottom:15px; }
+.rk-auth-register-page .rk-field label { color:#493126; font-size:12px; }
+.rk-auth-register-page .rk-field input:not([type="checkbox"]) { min-height:49px; padding:12px 14px; color:#493126; background:#fffdf9; border-color:#dfd0bd; border-radius:11px; }
+.rk-auth-register-page .rk-field input:not([type="checkbox"]):focus { background:#fff; border-color:#a6472d; box-shadow:0 0 0 4px rgba(166,71,45,.13); }
+.rk-auth-register-page .rk-field input:not([type="checkbox"])::placeholder { color:#a99a8e; }
+.rk-auth-register-page .rk-field input:-webkit-autofill,
+.rk-auth-register-page .rk-field input:-webkit-autofill:hover,
+.rk-auth-register-page .rk-field input:-webkit-autofill:focus { -webkit-text-fill-color:#493126; caret-color:#493126; box-shadow:0 0 0 1000px #fffdf9 inset; transition:background-color 99999s ease-out 0s; }
+.rk-auth-register-page .rk-password-toggle { top:50%; right:7px; width:40px; height:40px; transform:translateY(-50%); }
+.rk-auth-register-page .rk-register-terms { margin:0 0 18px; }
+.rk-auth-register-page .rk-register-terms .rk-check { min-height:46px; align-items:flex-start; gap:11px; padding:10px 12px; color:#624838; background:#fbf5eb; border:1px solid #eadfce; border-radius:11px; font-size:12px; line-height:1.55; cursor:pointer; }
+.rk-auth-register-page .rk-register-terms .rk-check input { width:18px; height:18px; flex:0 0 18px; margin:1px 0 0; accent-color:#a6472d; cursor:pointer; }
+.rk-auth-register-page .rk-register-terms .rk-check span { min-width:0; }
+.rk-auth-register-page .rk-btn-block { min-height:53px; color:#fffaf3; background:#a6472d; border-color:#a6472d; border-radius:11px; font-size:14px; }
+.rk-auth-register-page .rk-btn-block:hover { background:#873a20; border-color:#873a20; box-shadow:0 9px 20px rgba(166,71,45,.22); }
+.rk-auth-register-page .rk-auth-form-foot { margin-top:20px; color:#756052; font-size:13px; }
+.rk-auth-register-page .rk-link { color:#873a20; text-decoration:underline; text-decoration-color:rgba(135,58,32,.35); text-underline-offset:3px; }
+.rk-auth-register-page :is(a,button,input):focus-visible { outline-color:rgba(166,71,45,.58); }
+@media (max-width:800px) {
+    .rk-auth-register-page { gap:16px; padding:20px 18px 0; }
+    .rk-auth-register-page .rk-auth-shell { display:flex; width:min(760px,100%); max-width:none; min-height:0; flex-direction:column; border-radius:8px 24px 8px 8px; }
+    .rk-auth-register-page .rk-auth-brand { min-height:0; flex-direction:column; align-items:stretch; gap:8px; padding:22px 26px; }
+    .rk-auth-register-page .rk-auth-brand > .rk-brand { flex:0 0 auto; font-size:21px; }
+    .rk-auth-register-page .rk-auth-brand-mark { width:38px; height:38px; flex-basis:38px; }
+    .rk-auth-register-page .rk-auth-copy { display:block; min-width:0; margin:0; }
+    .rk-auth-register-page .rk-auth-copy .rk-eyebrow,
+    .rk-auth-register-page .rk-auth-copy > p:not(.rk-eyebrow),
+    .rk-auth-register-page .rk-auth-foot { display:none; }
+    .rk-auth-register-page .rk-auth-copy h1 { margin:0 0 12px; font-size:clamp(22px,4vw,30px); line-height:1.12; }
+    .rk-auth-register-page .rk-auth-product-photo { position:static; width:100%; height:150px; min-height:0; max-height:none; margin:0; object-position:center 54%; border-radius:4px 16px 4px 4px; box-shadow:none; }
+    .rk-auth-register-page .rk-auth-form { padding:30px clamp(24px,5vw,44px) 34px; }
+    .rk-auth-register-page .rk-auth-mobile-brand { display:none; }
+}
+@media (min-width:801px) and (max-width:900px) {
+    .rk-auth-register-page .rk-register-grid { grid-template-columns:minmax(0,1fr); gap:0; }
+}
+@media (max-width:640px) {
+    .rk-auth-register-page { gap:13px; padding:12px 12px 0; }
+    .rk-auth-register-page .rk-auth-shell { width:min(500px,100%); border-radius:7px 20px 7px 7px; }
+    .rk-auth-register-page .rk-auth-brand { gap:7px; padding:14px 19px; }
+    .rk-auth-register-page .rk-auth-brand > .rk-brand { font-size:18px; }
+    .rk-auth-register-page .rk-auth-brand-mark { width:34px; height:34px; flex-basis:34px; border-radius:10px; }
+    .rk-auth-register-page .rk-auth-copy h1 { margin-bottom:8px; font-size:clamp(18px,5vw,22px); }
+    .rk-auth-register-page .rk-auth-product-photo { height:112px; }
+    .rk-auth-register-page .rk-auth-form { padding:23px 22px 27px; }
+    .rk-auth-register-page .rk-auth-back-link { margin-bottom:18px; font-size:12px; }
+    .rk-auth-register-page .rk-auth-subtitle { margin-bottom:21px; }
+    .rk-auth-register-page .rk-register-grid { grid-template-columns:minmax(0,1fr); gap:0; }
+    .rk-auth-register-page .rk-field { margin-bottom:14px; }
+    .rk-auth-register-page .rk-field input:not([type="checkbox"]) { min-height:50px; }
+    .rk-auth-register-page .rk-register-terms { margin-bottom:16px; }
+    .rk-auth-register-page .rk-register-terms .rk-check { padding:11px; }
+    .rk-auth-register-page .rk-btn-block { min-height:52px; }
+}
+@media (max-width:380px) {
+    .rk-auth-register-page .rk-auth-form { padding-right:18px; padding-left:18px; }
+    .rk-auth-register-page .rk-auth-brand { padding-right:15px; padding-left:15px; }
+    .rk-auth-register-page .rk-auth-copy h1 { font-size:18px; }
+}
+
 @media (max-width: 640px) {
     .rk-group-identity { padding: 13px 19px 15px; }
     .rk-group-identity-inner { align-items: flex-start; flex-direction: column; gap: 5px; }

@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\PaymentSettingController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\PromotionController;
+use App\Http\Controllers\Admin\ProspectController;
 use App\Http\Controllers\Admin\RevenueReportController;
 use App\Http\Controllers\Admin\SupportTicketController;
 use App\Http\Controllers\ArticleController;
@@ -98,6 +99,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::patch('/inbox/read-all', [InboxController::class, 'markAllRead'])->name('inbox.read-all');
     Route::get('/orders/{order}/payment-proof', [InboxController::class, 'proof'])->whereNumber('order')->name('orders.payment-proof');
     Route::get('/customers', [AdminCustomerController::class, 'index'])->name('customers');
+    Route::resource('/prospects', ProspectController::class)->except(['destroy'])->parameters(['prospects' => 'prospect']);
+    Route::patch('/prospects/{prospect}/convert', [ProspectController::class, 'convert'])->whereNumber('prospect')->name('prospects.convert');
     Route::get('/customers/{customer}', [AdminCustomerController::class, 'show'])->whereNumber('customer')->name('customers.show');
     Route::resource('/articles', App\Http\Controllers\Admin\ArticleController::class)->except(['show'])->parameters(['articles' => 'article']);
     Route::get('/tickets', [SupportTicketController::class, 'index'])->name('tickets.index');

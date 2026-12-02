@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Ilustrasi roti sourdough">
+  <rect width="800" height="500" fill="#f3e8d7"/>
+  <ellipse cx="400" cy="390" rx="245" ry="28" fill="#9f6849" opacity=".16"/>
+  <path d="M170 333c-52-43-42-125 24-157 16-65 98-91 163-47 60-52 151-29 170 37 78 21 112 107 58 165-51 56-354 62-415 2Z" fill="#c77b45" stroke="#98613b" stroke-width="12"/>
+  <path d="M270 282c22-35 45-60 77-81m22 107c25-46 48-78 82-105m29 110c25-42 47-68 75-89" fill="none" stroke="#f8dba8" stroke-linecap="round" stroke-width="22"/>
+  <path d="M127 370c9-54 2-102-20-146m22 92c-33-10-49-33-51-62 31-2 53 24 51 62Zm-1 35c33-15 47-40 41-67-31 6-48 34-41 67Zm464 20c-10-54-3-102 19-146m-21 92c33-10 49-33 51-62-31-2-53 24-51 62Zm1 35c-33-15-47-40-41-67 31 6 48 34 41 67Z" fill="#8ca277" stroke="#68805b" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+</svg>

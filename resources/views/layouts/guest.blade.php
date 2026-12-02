@@ -12,27 +12,26 @@
     <link rel="stylesheet" href="{{ asset('css/rotikita.css') }}?v={{ filemtime(public_path('css/rotikita.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/rotikita-storefront.css') }}?v={{ filemtime(public_path('css/rotikita-storefront.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/page-transitions.css') }}?v={{ filemtime(public_path('css/page-transitions.css')) }}">
-    <script>try{const k='rotikita:page-navigation',t=Number(sessionStorage.getItem(k));if(t>0&&Date.now()-t<15000&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){document.documentElement.classList.add('rks-navigation-pending');setTimeout(()=>{document.documentElement.classList.remove('rks-navigation-pending');sessionStorage.removeItem(k)},15000)}else sessionStorage.removeItem(k)}catch{}</script>
 </head>
 <body class="rk-auth-page @yield('body_class')">
     @include('partials.page-loader')
     <main class="rk-auth-shell">
         <section class="rk-auth-brand" aria-label="Tentang RotiKita">
             <a class="rk-brand" href="{{ route('home') }}">
-                @if (trim($__env->yieldContent('auth_variant')) === 'login')
-                    <img class="rk-auth-brand-mark" src="{{ asset('favicon.svg') }}" alt="">
+                @if (in_array(trim($__env->yieldContent('auth_variant')), ['login', 'register'], true))
+                    <img class="rk-brand-mark" src="{{ asset('favicon.svg') }}?v={{ filemtime(public_path('favicon.svg')) }}" alt="">
                     <span>RotiKita<span class="rk-brand-dot">.</span></span>
                 @else
-                    <span class="rk-brand-mark">R</span>
+                    <img class="rk-brand-mark" src="{{ asset('favicon.svg') }}?v={{ filemtime(public_path('favicon.svg')) }}" alt="">
                     <span>RotiKita<span class="rk-brand-dot">.</span></span>
                 @endif
             </a>
             <div class="rk-auth-copy">
                 <p class="rk-eyebrow">Bakery · Customer experience</p>
-                @if (trim($__env->yieldContent('auth_variant')) === 'login')
+                @if (in_array(trim($__env->yieldContent('auth_variant')), ['login', 'register'], true))
                     <h1>Roti hangat. Hubungan yang dekat.</h1>
                     <p>Selalu ada yang baru dipanggang untuk menemani momen sehari-hari.</p>
-                    <img class="rk-auth-product-photo" src="{{ asset('storage/products/ROT-050_artisan-sourdough-country-loaf.jpg') }}" alt="Roti sourdough artisan RotiKita" fetchpriority="high">
+                    <img class="rk-auth-product-photo" src="{{ asset('images/rotikita/ROT-050_artisan-sourdough-country-loaf.jpg') }}" alt="Roti sourdough artisan RotiKita" fetchpriority="high" onerror="this.onerror=null;this.src='{{ asset('images/rotikita/bread-photo-fallback.svg') }}'">
                 @else
                     <h1>Roti hangat.<br>Hubungan yang dekat.</h1>
                     <p>Tempat sederhana untuk menikmati produk favorit, mengikuti pesanan, dan tetap terhubung dengan RotiKita.</p>
@@ -51,11 +50,11 @@
 
         <section class="rk-auth-form">
             <a class="rk-brand rk-auth-mobile-brand" href="{{ route('home') }}">
-                @if (trim($__env->yieldContent('auth_variant')) === 'login')
-                    <img class="rk-auth-brand-mark" src="{{ asset('favicon.svg') }}" alt="">
+                @if (in_array(trim($__env->yieldContent('auth_variant')), ['login', 'register'], true))
+                    <img class="rk-brand-mark" src="{{ asset('favicon.svg') }}?v={{ filemtime(public_path('favicon.svg')) }}" alt="">
                     <span>RotiKita<span class="rk-brand-dot">.</span></span>
                 @else
-                    <span class="rk-brand-mark">R</span>
+                    <img class="rk-brand-mark" src="{{ asset('favicon.svg') }}?v={{ filemtime(public_path('favicon.svg')) }}" alt="">
                     <span>RotiKita<span class="rk-brand-dot">.</span></span>
                 @endif
             </a>

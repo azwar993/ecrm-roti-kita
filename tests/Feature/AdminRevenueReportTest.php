@@ -3,8 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\Order;
+use App\Models\OrderItem;
 use App\Models\Payment;
 use App\Models\PaymentLedgerEntry;
+use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -39,8 +41,22 @@ class AdminRevenueReportTest extends TestCase
             ->assertOk()->assertSee('Rp 42.000')->assertSee('RK-REPORT-PAID')
             ->assertDontSee('RK-REPORT-PENDING')->assertSee('RK-REPORT-REFUND');
         $this->get(route('admin.dashboard'))->assertOk()
-            ->assertSee('Pendapatan hari ini')->assertSee('Menunggu pembayaran')
-            ->assertSee('Tren pendapatan')->assertSee('Akumulasi periode');
+            ->assertSee('Total pendapatan terkonfirmasi')->assertSee('Pendapatan bulan ini')
+            ->assertSee('Menunggu verifikasi')->assertSee('Menunggu pembayaran')
+            ->assertSee('Customer pembeli')->assertSee('Repeat purchase rate')
+            ->assertSee('Rata-rata order paid')->assertSee('Perlu ditindaklanjuti')
+            ->assertSee('Inbox pembayaran')->assertSee('Pesanan berjalan')
+            ->assertSee('Grafik penjualan')->assertSee('Produk terlaris')->assertSee('Status pesanan')
+            ->assertSee('Transaksi berhasil')->assertSee('42.000')
+            ->assertSee('Pesanan terbaru')->assertSee('Stok perlu diperiksa')->assertSee('Pelanggan terbaru')
+            ->assertSee('Artikel')->assertSee('Pelanggan')->assertSee('Produk')->assertSee('Combo')
+            ->assertSee('Pemesanan')->assertSee('Inbox')->assertSee('Pembayaran')->assertSee('Promosi')
+            ->assertSee('Feedback')->assertSee('Tiket Bantuan')
+            ->assertSee(route('admin.payment-settings.edit'), false)
+            ->assertSee('Ahmad Syah Rizal')->assertSee('241011401704')
+            ->assertSee('RotiKita E-CRM')->assertSee('Versi pengembangan')
+            ->assertSee('Kelola hubungan, bukan hanya transaksi.')
+            ->assertDontSee('Rp 56.000');
         $this->get(route('admin.dashboard', ['period' => '30']))
             ->assertOk()->assertSee('value="30" selected', false)->assertSee('30 hari');
     }
@@ -60,6 +76,31 @@ class AdminRevenueReportTest extends TestCase
         $this->assertStringContainsString($paid->order_number, $content);
         $this->assertStringNotContainsString('RK-CSV-PENDING', $content);
         $this->assertStringContainsString('Pendapatan bersih', $content);
+    }
+
+    public function test_dashboard_best_sellers_use_paid_product_order_items_only(): void
+    {
+        $admin = $this->admin();
+        $product = Product::create([
+            'sku' => 'RK-BEST-SELLER', 'name' => 'Roti Sourdough', 'category' => 'Roti Tawar',
+            'price' => 32000, 'stock_qty' => 12, 'is_active' => true,
+        ]);
+        $paidOrder = $this->orderWithPayment('RK-BEST-PAID', Payment::STATUS_PAID, null, 64000, now());
+        OrderItem::create([
+            'order_id' => $paidOrder->id, 'product_id' => $product->id,
+            'item_name_snapshot' => 'Roti Sourdough', 'quantity' => 2,
+            'unit_price' => 32000, 'line_total' => 64000,
+        ]);
+        $pendingOrder = $this->orderWithPayment('RK-BEST-PENDING', Payment::STATUS_PENDING, null, 32000);
+        OrderItem::create([
+            'order_id' => $pendingOrder->id, 'product_id' => $product->id,
+            'item_name_snapshot' => 'Roti Sourdough', 'quantity' => 1,
+            'unit_price' => 32000, 'line_total' => 32000,
+        ]);
+
+        $this->actingAs($admin)->get(route('admin.dashboard'))
+            ->assertOk()->assertSee('Roti Sourdough')->assertSee('2 unit terjual')
+            ->assertDontSee('3 unit terjual');
     }
 
     public function test_customer_and_guest_cannot_download_revenue_csv(): void

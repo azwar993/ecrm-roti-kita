@@ -91,7 +91,7 @@
                 <div class="rk-customer-recent-list">
                     @forelse ($recentOrders as $order)
                         <a class="rk-customer-recent-order" href="{{ route('customer.orders.show', $order) }}">
-                            <span class="rk-customer-recent-icon" aria-hidden="true">R</span>
+                            <span class="rk-customer-recent-icon" aria-hidden="true"><img src="{{ asset('favicon.svg') }}?v={{ filemtime(public_path('favicon.svg')) }}" alt=""></span>
                             <span class="rk-customer-recent-meta"><strong>{{ $order->order_number }}</strong><small>{{ $order->created_at->format('d M Y · H:i') }} · {{ $order->items->count() }} item</small></span>
                             <span class="rk-customer-recent-status"><span class="rk-rebuild-status rk-status-{{ $order->status }}">{{ $customerStepLabels[$order->status] ?? ucfirst(str_replace('_', ' ', $order->status)) }}</span><small>{{ $customerPaymentLabels[$order->payment?->status ?? ''] ?? 'Pembayaran belum tersedia' }}</small></span>
                             <strong class="rk-customer-recent-total">Rp {{ number_format((float) $order->total_amount, 0, ',', '.') }}</strong>
@@ -111,7 +111,7 @@
                                 @if ($product->displayImagePath())
                                     <img src="{{ asset('storage/'.$product->displayImagePath()) }}" alt="{{ $product->name }}" loading="lazy">
                                 @else
-                                    <span class="rk-customer-product-placeholder" aria-hidden="true">R</span>
+                                    <span class="rk-customer-product-placeholder" aria-hidden="true"><img src="{{ asset('favicon.svg') }}?v={{ filemtime(public_path('favicon.svg')) }}" alt=""></span>
                                 @endif
                             </span>
                             <span class="rk-customer-product-copy"><small>{{ $product->category }}</small><strong>{{ $product->name }}</strong><b>Rp {{ number_format((float) $product->price, 0, ',', '.') }}</b></span>

@@ -225,6 +225,9 @@ class ArticlePublishingTest extends TestCase
         config()->set('rotikita-contact.email', 'hello@rotikita.example');
         config()->set('rotikita-contact.whatsapp', '+62 812-3456-7890');
         config()->set('rotikita-contact.instagram', 'https://instagram.com/rotikita.example');
+        config()->set('rotikita-contact.instagram_verified', true);
+        config()->set('rotikita-contact.tiktok', null);
+        config()->set('rotikita-contact.tiktok_verified', false);
         config()->set('rotikita-contact.address', 'Jalan Roti 1, Jakarta');
         config()->set('rotikita-contact.opening_hours', 'Setiap hari 08.00-20.00');
 
@@ -238,6 +241,9 @@ class ArticlePublishingTest extends TestCase
         config()->set('rotikita-contact.email', 'RotiKita@gmail.com');
         config()->set('rotikita-contact.whatsapp', null);
         config()->set('rotikita-contact.instagram', null);
+        config()->set('rotikita-contact.instagram_verified', false);
+        config()->set('rotikita-contact.tiktok', null);
+        config()->set('rotikita-contact.tiktok_verified', false);
         config()->set('rotikita-contact.address', null);
         config()->set('rotikita-contact.opening_hours', null);
 

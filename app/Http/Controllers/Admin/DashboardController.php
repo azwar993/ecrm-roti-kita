@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Customer;
 use App\Models\Feedback;
 use App\Models\Order;
+use App\Models\OrderItem;
 use App\Models\Payment;
 use App\Models\Product;
 use App\Models\SupportTicket;
@@ -25,11 +26,23 @@ class DashboardController extends Controller
         $monthStart = now()->startOfMonth();
         $monthEnd = now()->endOfMonth();
         $pendingVerification = Payment::query()->where('status', Payment::STATUS_AWAITING_VERIFICATION);
-        $paidOrders = Order::query()->whereHas('payment', fn ($query) => $query->where('status', Payment::STATUS_PAID)->whereBetween('paid_at', [$monthStart, $monthEnd]));
+        $paidOrders = Order::query()->whereHas('payment', fn ($query) => $query->where('status', Payment::STATUS_PAID)->whereNotNull('paid_at')->whereBetween('paid_at', [$monthStart, $monthEnd]));
         $buyers = (clone $paidOrders)->whereNotNull('customer_id')->distinct()->count('customer_id');
         $repeatBuyers = (clone $paidOrders)->whereNotNull('customer_id')->select('customer_id')->groupBy('customer_id')->havingRaw('COUNT(orders.id) >= 2')->get()->count();
-        $paidOrderCount = (clone $paidOrders)->count();
-        $paidOrderAmount = (clone $paidOrders)->join('payments', 'payments.order_id', '=', 'orders.id')->sum('payments.amount');
+        $topSellingProducts = OrderItem::query()
+            ->join('orders', 'orders.id', '=', 'order_items.order_id')
+            ->join('payments', 'payments.order_id', '=', 'orders.id')
+            ->whereNotNull('order_items.product_id')
+            ->where('payments.status', Payment::STATUS_PAID)
+            ->whereNotNull('payments.paid_at')
+            ->leftJoin('products', 'products.id', '=', 'order_items.product_id')
+            ->selectRaw('order_items.product_id, MAX(products.name) as item_name, MAX(products.image_path) as image_path, SUM(order_items.quantity) as units_sold, SUM(order_items.line_total) as sales_total')
+            ->groupBy('order_items.product_id')
+            ->orderByDesc('units_sold')
+            ->limit(5)
+            ->get();
+        $monthAverageOrderValue = (float) ($revenue->paidPayments($monthStart, $monthEnd)->avg('amount') ?? 0);
+        $monthSuccessfulTransactions = $revenue->successfulCount($monthStart, $monthEnd);
 
         return view('admin.dashboard', [
             'customerCount' => Customer::query()->count(),
@@ -49,7 +62,7 @@ class DashboardController extends Controller
             'monthOrderCount' => Order::query()->whereMonth('created_at', now()->month)->whereYear('created_at', now()->year)->count(),
             'monthRevenue' => $revenue->total($monthStart, $monthEnd),
             'totalRevenue' => $revenue->total(),
-            'monthSuccessfulTransactions' => $revenue->successfulCount($monthStart, $monthEnd),
+            'monthSuccessfulTransactions' => $monthSuccessfulTransactions,
             'pendingVerificationCount' => (clone $pendingVerification)->count(),
             'pendingVerificationAmount' => (clone $pendingVerification)->sum('amount'),
             'pendingPaymentCount' => Payment::query()->where('status', Payment::STATUS_PENDING)->count(),
@@ -63,9 +76,10 @@ class DashboardController extends Controller
             'recentOrders' => Order::query()->with(['customer', 'items', 'payment'])->latest('id')->limit(5)->get(),
             'monthActiveCustomers' => $buyers,
             'monthRepeatPurchaseRate' => $buyers > 0 ? round($repeatBuyers / $buyers * 100, 1) : 0,
-            'monthAverageOrderValue' => $paidOrderCount > 0 ? (float) $paidOrderAmount / $paidOrderCount : 0,
+            'monthAverageOrderValue' => $monthAverageOrderValue,
             'averageFeedbackRating' => Feedback::query()->whereNotNull('rating')->whereBetween('created_at', [$monthStart, $monthEnd])->avg('rating'),
             'openSupportTicketCount' => Schema::hasTable('support_tickets') ? SupportTicket::query()->whereIn('status', ['open', 'in_progress', 'waiting_customer'])->count() : 0,
+            'topSellingProducts' => $topSellingProducts,
         ]);
     }
 }

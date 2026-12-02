@@ -17,7 +17,6 @@
     <link rel="stylesheet" href="{{ asset('css/rotikita-reconstruction.css') }}?v={{ filemtime(public_path('css/rotikita-reconstruction.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/rotikita-account-menu.css') }}?v={{ filemtime(public_path('css/rotikita-account-menu.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/page-transitions.css') }}?v={{ filemtime(public_path('css/page-transitions.css')) }}">
-    <script>try{const k='rotikita:page-navigation',t=Number(sessionStorage.getItem(k));if(t>0&&Date.now()-t<15000&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){document.documentElement.classList.add('rks-navigation-pending');setTimeout(()=>{document.documentElement.classList.remove('rks-navigation-pending');sessionStorage.removeItem(k)},15000)}else sessionStorage.removeItem(k)}catch{}</script>
     @stack('styles')
 </head>
 <body class="rks-page">
@@ -29,7 +28,7 @@
 <header class="rks-header">
     <div class="rks-header-inner">
         <a class="rks-brand" href="{{ route('home') }}" aria-label="RotiKita beranda">
-            <span class="rks-brand-mark" aria-hidden="true">R</span>
+            <img class="rks-brand-mark" src="{{ asset('favicon.svg') }}?v={{ filemtime(public_path('favicon.svg')) }}" alt="">
             <span class="rks-brand-name">RotiKita<span>.</span><small>BAKERY & CAFE</small></span>
         </a>
 
@@ -153,7 +152,7 @@
 <footer class="rks-footer">
     <div class="rks-footer-grid">
         <section class="rks-footer-brand-column">
-            <a class="rks-brand rks-footer-brand" href="{{ route('home') }}"><span class="rks-brand-mark" aria-hidden="true">R</span><span class="rks-brand-name">RotiKita<span>.</span><small>BAKERY & CAFE</small></span></a>
+            <a class="rks-brand rks-footer-brand" href="{{ route('home') }}"><img class="rks-brand-mark" src="{{ asset('favicon.svg') }}?v={{ filemtime(public_path('favicon.svg')) }}" alt=""><span class="rks-brand-name">RotiKita<span>.</span><small>BAKERY & CAFE</small></span></a>
             <strong>RotiKita Bakery</strong>
             <p>Roti Hangat Setiap Hari. Roti dan pastry dibuat untuk menemani momen sederhana.</p>
         </section>
@@ -175,9 +174,6 @@
         <section class="rks-footer-column">
             <h2>Ikuti Keseruan</h2>
             @include('storefront.partials.social-links')
-            @if (!filled(config('rotikita-contact.instagram')) && !filled(config('rotikita-contact.tiktok')))
-                <p>Akun media sosial resmi belum dikonfigurasi.</p>
-            @endif
         </section>
     </div>
     <div class="rks-footer-bottom">

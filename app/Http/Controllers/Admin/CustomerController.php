@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Customer;
-use App\Models\Feedback;
 use App\Models\Order;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -16,9 +15,11 @@ class CustomerController extends Controller
     {
         $search = trim((string) $request->query('q', ''));
         $filter = (string) $request->query('filter', 'all');
+        $segment = (string) $request->query('segment', 'all');
         $query = Customer::query()
             ->with('user:id,name,email')
             ->withCount('orders')
+            ->withCount('qualifyingCompletedOrders')
             ->withCount(['orders as completed_orders_count' => fn (Builder $orders) => $orders->where('status', Order::STATUS_COMPLETED)])
             ->withSum(['orders as completed_spend' => fn (Builder $orders) => $orders->where('status', Order::STATUS_COMPLETED)], 'total_amount')
             ->withMax('orders', 'created_at')
@@ -45,10 +46,19 @@ class CustomerController extends Controller
             default => null,
         };
 
+        match ($segment) {
+            'baru' => $query->has('qualifyingCompletedOrders', '<', 2),
+            'reguler' => $query->has('qualifyingCompletedOrders', '>=', 2)->has('qualifyingCompletedOrders', '<', 5),
+            'setia' => $query->has('qualifyingCompletedOrders', '>=', 5),
+            default => null,
+        };
+
         return view('admin.customers', [
             'customers' => $query->paginate(12)->withQueryString(),
             'search' => $search,
             'filter' => $filter,
+            'segment' => $segment,
+            'segmentCounts' => Customer::segmentCounts(),
             'totalCustomers' => Customer::query()->count(),
             'customersWithOrders' => Customer::query()->has('orders')->count(),
             'newThisMonth' => Customer::query()->whereBetween('created_at', [now()->startOfMonth(), now()->endOfMonth()])->count(),
@@ -58,6 +68,7 @@ class CustomerController extends Controller
     public function show(Customer $customer): View
     {
         $customer->load('user:id,name,email');
+        $customer->loadCount('qualifyingCompletedOrders');
         $orders = $customer->orders()->with(['items', 'payment'])->latest('id')->paginate(10);
         $feedback = $customer->feedback()->with('order')->latest('id')->limit(5)->get();
         $completedSpend = $customer->orders()->where('status', Order::STATUS_COMPLETED)->sum('total_amount');

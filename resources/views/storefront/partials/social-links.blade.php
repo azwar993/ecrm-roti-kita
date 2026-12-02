@@ -5,9 +5,29 @@
         'facebook' => ['label' => 'Facebook', 'path' => 'M13.5 22v-8h2.8l.4-3h-3.2V9.1c0-.9.3-1.5 1.6-1.5h1.7V4.9c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.6V11H6.8v3h2.8v8h3.9Z'],
         'youtube' => ['label' => 'YouTube', 'path' => 'M23 7.1a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12s0 3.3.5 4.9a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.6.5-4.9.5-4.9s0-3.3-.5-4.9ZM9.8 15.5v-7l6 3.5-6 3.5Z'],
     ];
+
+    $allowedHosts = [
+        'instagram' => ['instagram.com', 'www.instagram.com'],
+        'tiktok' => ['tiktok.com', 'www.tiktok.com'],
+        'facebook' => ['facebook.com', 'www.facebook.com'],
+        'youtube' => ['youtube.com', 'www.youtube.com', 'youtu.be'],
+    ];
+    $verifiedSocialNetworks = array_filter(
+        $socialNetworks,
+        function (array $socialNetwork, string $socialKey) use ($allowedHosts): bool {
+            $url = (string) config('rotikita-contact.'.$socialKey);
+            $parsedUrl = filter_var($url, FILTER_VALIDATE_URL) ? parse_url($url) : false;
+
+            return config('rotikita-contact.'.$socialKey.'_verified')
+                && is_array($parsedUrl)
+                && ($parsedUrl['scheme'] ?? null) === 'https'
+                && in_array($parsedUrl['host'] ?? '', $allowedHosts[$socialKey], true);
+        },
+        ARRAY_FILTER_USE_BOTH,
+    );
 @endphp
 <div class="rks-social-links">
-    @foreach ($socialNetworks as $socialKey => $socialNetwork)
+    @foreach ($verifiedSocialNetworks as $socialKey => $socialNetwork)
         @php($socialUrl = filter_var((string) config('rotikita-contact.'.$socialKey), FILTER_VALIDATE_URL) ? parse_url((string) config('rotikita-contact.'.$socialKey)) : false)
         @php($allowedHosts = ['instagram' => ['instagram.com', 'www.instagram.com'], 'tiktok' => ['tiktok.com', 'www.tiktok.com'], 'facebook' => ['facebook.com', 'www.facebook.com'], 'youtube' => ['youtube.com', 'www.youtube.com', 'youtu.be']])
         @if (is_array($socialUrl) && ($socialUrl['scheme'] ?? null) === 'https' && in_array($socialUrl['host'] ?? '', $allowedHosts[$socialKey] ?? [], true))
@@ -16,4 +36,7 @@
             </a>
         @endif
     @endforeach
+    @if ($verifiedSocialNetworks === [])
+        <p>Akun media sosial resmi belum dikonfigurasi.</p>
+    @endif
 </div>

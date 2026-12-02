@@ -79,7 +79,7 @@
                 @foreach($featuredCombos->take(2) as $combo)
                     @php($comboNormalPrice = $combo->items->sum(fn ($component) => (float) ($component->product?->price ?? 0) * (int) $component->quantity))
                     <article class="rk-home-combo-item">
-                        @if($combo->image_path)<img src="{{ asset('storage/'.$combo->image_path) }}" alt="Paket lengkap {{ $combo->name }}" loading="lazy">@else<span class="rk-home-combo-placeholder" aria-hidden="true">Paket RotiKita</span>@endif
+                        @if($combo->image_path)<img data-store-image src="{{ asset('storage/'.$combo->image_path) }}" alt="Paket lengkap {{ $combo->name }}" loading="lazy"><span data-store-image-fallback class="rk-home-combo-placeholder" aria-hidden="true" hidden>Paket RotiKita</span>@else<span class="rk-home-combo-placeholder" aria-hidden="true">Paket RotiKita</span>@endif
                         <div><small>PAKET ROTIKITA</small><h3>{{ $combo->name }}</h3>
                             @if($comboNormalPrice > (float) $combo->price)<span class="rk-home-combo-original">Nilai satuan Rp {{ number_format($comboNormalPrice, 0, ',', '.') }}</span>@endif
                             <strong>Rp {{ number_format((float) $combo->price, 0, ',', '.') }}</strong>

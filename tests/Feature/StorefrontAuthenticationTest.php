@@ -57,6 +57,19 @@ class StorefrontAuthenticationTest extends TestCase
             ->assertDontSee('Laravel', false);
     }
 
+    public function test_login_and_register_use_the_public_product_photo_and_bread_fallback(): void
+    {
+        $photoUrl = asset('images/rotikita/ROT-050_artisan-sourdough-country-loaf.jpg');
+        $fallbackUrl = asset('images/rotikita/bread-photo-fallback.svg');
+
+        foreach ([route('login'), route('register')] as $url) {
+            $this->get($url)->assertOk()
+                ->assertSee('src="'.$photoUrl.'"', false)
+                ->assertSee('onerror="this.onerror=null;this.src=\''.$fallbackUrl.'\'"', false)
+                ->assertDontSee('storage/products/ROT-050_artisan-sourdough-country-loaf.jpg', false);
+        }
+    }
+
     public function test_storefront_catalogs_show_active_database_products_and_hide_inactive_products(): void
     {
         $active = Product::create([

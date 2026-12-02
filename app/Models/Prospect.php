@@ -11,9 +11,20 @@ class Prospect extends Model
     use HasFactory;
 
     public const STATUS_NEW = 'new';
+
     public const STATUS_CONTACTED = 'contacted';
+
+    public const STATUS_INTERESTED = 'interested';
+
+    public const STATUS_FOLLOW_UP = 'follow_up';
+
     public const STATUS_CONVERTED = 'converted';
+
     public const STATUS_LOST = 'lost';
+
+    public const STATUSES = [self::STATUS_NEW, self::STATUS_CONTACTED, self::STATUS_INTERESTED, self::STATUS_FOLLOW_UP, self::STATUS_CONVERTED, self::STATUS_LOST];
+
+    public const SOURCES = ['instagram', 'tiktok', 'website', 'whatsapp', 'referral', 'walk_in', 'other'];
 
     protected $fillable = [
         'name', 'email', 'phone', 'source', 'status', 'notes', 'follow_up_at',
